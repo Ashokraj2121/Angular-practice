@@ -1,0 +1,13 @@
+<h1>To-Do-List </h1>
+
+<input type="text" [(ngModel)]="task"placeholder="Enter the Text">
+<button (click)="addtask()">Add</button>
+
+<div *ngFor="let task of tasklist; ">
+
+  <div>
+    <span>{{task.id}}. </span>
+    <span>{{task.task}}</span>
+    <span (click)="ondelete(task.id)"><button>Delete</button></span>
+  </div>
+</div>
