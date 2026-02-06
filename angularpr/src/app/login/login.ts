@@ -27,7 +27,7 @@ export class Login {
     password: '123456'
   }
   
-  constructor(private router: Router, private toastr: ToasteService) { }
+  constructor(private router: Router, private toaste: ToasteService) { }
   ngOnInit() {
    
   }
@@ -49,7 +49,7 @@ export class Login {
     if (this.userObject.email === formValues.value.email && this.userObject.password === formValues.value.password) {
 
       this.router.navigate(['/dashboard']);
-      this.toastr.success('Login successful!', 'Success');
+      this.toaste.success('Login successful!', 'Success');
       this.showSuccess = true;
       }
 

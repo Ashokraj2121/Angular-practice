@@ -1,11 +1,12 @@
 import { Injectable } from '@angular/core';
+import { ToastrService } from 'ngx-toastr';
 
 @Injectable({
   providedIn: 'root',
 })
 export class ToasteService {
-  constructor(private toastr: ToasteService) { }
 
+  constructor(private toastr: ToastrService) {}
 
   success(message: string, title: string = 'Success') {
     this.toastr.success(message, title);
@@ -23,10 +24,7 @@ export class ToasteService {
     this.toastr.info(message, title);
   }
 
-  
-
   clear() {
     this.toastr.clear();
   }
-  
 }

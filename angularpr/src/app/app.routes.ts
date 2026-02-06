@@ -7,40 +7,11 @@ import { Dashboard } from './dashboard/dashboard';
 import { UserInfo } from './user-info/user-info';
 
 export const routes: Routes = [
-
-    {
-     path: 'template',
-     component:Template
-    },  
-   
-    {
-        path: '',
-        redirectTo: 'template',
-        pathMatch:'full'
-    },
-    {
-        path: 'data-binding',
-        component:DataBinding
-    },
-    {
-        path: 'to-do-list',
-        component:ToDoList
-    },
-
-    {
-        path:'', redirectTo:'login', pathMatch:'full'
-    },
-    {
-        path: 'login',
-        component: Login 
-    },
-    {
-        path: 'dashboard', 
-        component: Dashboard
-    },
-    {
-        path:'user-info',
-        component: UserInfo
-    }
-
+ { path: '', redirectTo: 'login', pathMatch: 'full' },
+  { path: 'template', component: Template },
+  { path: 'data-binding', component: DataBinding },
+  { path: 'to-do-list', component: ToDoList },
+  { path: 'login', component: Login },
+  { path: 'dashboard', component: Dashboard },
+  { path: 'user-info', component: UserInfo }
 ];

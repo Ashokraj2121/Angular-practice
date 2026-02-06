@@ -6,32 +6,38 @@
   </button>
 </div>
 
-<table>
+<table class="table table-bordered">
   <tr>
-
-    <th>Id</th>
+    <th>#</th>
     <th>First Name</th>
     <th>Last Name</th>
     <th>User Name</th>
-    <th>Email</th>          
+    <th>Email</th>
     <th>Phone</th>
     <th>City</th>
     <th>State</th>
     <th>Zip</th>
+    <th>Action</th>
+  </tr>
 
-  </tr>
-  <tr>
-    <td>Alfreds Futterkiste</td>
-    <td>Maria Anders</td>
-    <td>Germany</td>
-    <td>fdfdsgf</td>
-  </tr>
-  <tr>
-    <td>Centro comercial Moctezuma</td>
-    <td>Francisco Chang</td>
-    <td>Mexico</td>
+  <tr *ngFor="let user of users; let i = index">
+    <td>{{ i + 1 }}</td>
+    <td>{{ user.firstName }}</td>
+    <td>{{ user.lastName }}</td>
+    <td>{{ user.userName }}</td>
+    <td>{{ user.email }}</td>
+    <td>{{ user.phone }}</td>
+    <td>{{ user.city }}</td>
+    <td>{{ user.state }}</td>
+    <td>{{ user.zip }}</td>
+    <td>
+      <button class="btn btn-warning btn-sm" (click)="onEdit(user, i)">Edit</button>
+      <button class="btn btn-danger btn-sm" (click)="onDelete(i)">Delete</button>
+    </td>
   </tr>
 </table>
+
+
 
 <ng-container *ngIf="isModalOpen">
   <div class="modal fade show d-block" tabindex="-1" role="dialog">

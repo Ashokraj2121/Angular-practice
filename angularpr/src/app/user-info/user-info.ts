@@ -11,10 +11,12 @@ import { FormBuilder, FormGroup, FormsModule, Validators } from '@angular/forms'
 })
 export class UserInfo {
   @ViewChild('addEditUser') addEditUser!: TemplateRef<any>;
- 
+
+users: any[] = [];
   isModalOpen = false;
   userForm!: FormGroup;  
-  
+  editIndex: number | null = null;
+
   constructor(private fb: FormBuilder, ) { }
 
   userObj = {
@@ -29,8 +31,23 @@ export class UserInfo {
   }
 
   onsave() {
-    const formValues = this.userObj;
-    console.log(this.userObj);
+   if (this.editIndex !== null) {
+    this.users[this.editIndex] = { ...this.userObj };
+    this.editIndex = null;
+  } else {
+    this.users.push({ ...this.userObj });
+  }
+
+  this.userObj = {
+    firstName: '',
+    lastName: '',
+    email: '',
+    userName: '',
+    city: '',
+    state: '',
+    zip: '',
+    phone: '',
+  };
     this.closeModal();
 
   }
@@ -51,6 +68,17 @@ export class UserInfo {
     });
 
   }
+
+onEdit(user: any, index: number) {
+  this.userObj = { ...user };
+  this.editIndex = index;
+  this.isModalOpen = true;
+}
+
+onDelete(index: number) {
+  this.users.splice(index, 1);
+}
+
 
 
   closeModal() {
