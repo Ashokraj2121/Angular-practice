@@ -1,87 +1,86 @@
 import { CommonModule } from '@angular/common';
-import { Component, TemplateRef, ViewChild, viewChild } from '@angular/core';
-import { FormBuilder, FormGroup, FormsModule, Validators } from '@angular/forms';
+import { Component, OnInit } from '@angular/core';
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { User } from '../models/user.model';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-user-info',
   standalone: true,
-  imports: [CommonModule,FormsModule,],
+  imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './user-info.html',
   styleUrl: './user-info.css',
 })
-export class UserInfo {
-  @ViewChild('addEditUser') addEditUser!: TemplateRef<any>;
+export class UserInfo implements OnInit {
 
-users: any[] = [];
+  users: User[] = [];
   isModalOpen = false;
-  userForm!: FormGroup;  
   editIndex: number | null = null;
+  userForm!: FormGroup;
 
-  constructor(private fb: FormBuilder, ) { }
+  constructor(
+    private fb: FormBuilder, private router: Router
+  ) { }
 
-  userObj = {
-    firstName: '',
-    lastName: '',
-    email: '',
-    userName: '',
-    city: '',
-    state: '',
-    zip: '',
-    phone: '',
+  ngOnInit(): void {
+
+    const storedUsers = localStorage.getItem('users');
+    if (storedUsers) {
+      this.users = JSON.parse(storedUsers);
+    }
   }
 
-  onsave() {
-   if (this.editIndex !== null) {
-    this.users[this.editIndex] = { ...this.userObj };
-    this.editIndex = null;
-  } else {
-    this.users.push({ ...this.userObj });
+  openDialog(user?: User, index?: number): void {
+    this.editIndex = index ?? null;
+    this.isModalOpen = true;
+
+    this.userForm = this.fb.group({
+      firstName: [user?.firstName ?? '', Validators.required],
+      lastName: [user?.lastName ?? '', Validators.required],
+      userName: [user?.userName ?? '', Validators.required],
+      email: [user?.email ?? '', [Validators.required, Validators.email]],
+      phone: [user?.phone ?? '', Validators.required],
+      city: [user?.city ?? '', Validators.required],
+      state: [user?.state ?? '', Validators.required],
+      zip: [user?.zip ?? '', Validators.required],
+    });
   }
 
-  this.userObj = {
-    firstName: '',
-    lastName: '',
-    email: '',
-    userName: '',
-    city: '',
-    state: '',
-    zip: '',
-    phone: '',
-  };
+  onSubmit(): void {
+    if (this.userForm.invalid) {
+      this.userForm.markAllAsTouched();
+      return;
+    }
+    const user: User = this.userForm.value;
+
+    if (this.editIndex !== null) {
+      this.users[this.editIndex] = user;
+      this.editIndex = null;
+    } else {
+      this.users.push(user);
+    }
+    this.save();
     this.closeModal();
 
+    // this.router.navigate(['/infor']);
   }
 
-  openDialog(data?: any) {
 
-    this.isModalOpen = true;
-    this.userForm = this.fb.group({
-      id: [data?.id || 0],
-      firstName: [data?.firstName || '', ],
-      lastName: [data?.lastName || '', ],  
-      email: [data?.email || '', ],
-      userName: [data?.userName || '', ],
-      city: [data?.city || '', ],
-      state: [data?.state || '', ],
-      zip: [data?.zip || '', [Validators.pattern('^[0-9]{5}(?:-[0-9]{4})?$')]],
-      phone: [data?.phone || '', [Validators.pattern('^\\+?[1-9]\\d{1,14}$')]],
-    });
-
+  save() {
+    localStorage.setItem("users", JSON.stringify(this.users));
+ }
+  onEdit(user: User, index: number): void {
+    this.router.navigate(['/infor', index]);
   }
 
-onEdit(user: any, index: number) {
-  this.userObj = { ...user };
-  this.editIndex = index;
-  this.isModalOpen = true;
-}
+  onDelete(index: number): void {
+    this.users.splice(index, 1);
+    alert("Are you sure you want to delete this user?");
+    this.save();
+  }
 
-onDelete(index: number) {
-  this.users.splice(index, 1);
-}
-
-
-
-  closeModal() {
+  closeModal(): void {
     this.isModalOpen = false;
+    this.userForm.reset();
   }
 }

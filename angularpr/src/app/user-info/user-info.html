@@ -1,7 +1,6 @@
 <div class="pageheader d-flex justify-content-between align-items-center mb-3">
-  <h5> User Information</h5>
+  <h5>User Information</h5>
   <button class="btn btn-outline-primary" (click)="openDialog()">
-    <i class="fa fa-add"></i>
     Add User
   </button>
 </div>
@@ -9,8 +8,8 @@
 <table class="table table-bordered">
   <tr>
     <th>#</th>
-    <th>First Name</th>
-    <th>Last Name</th>
+    <th>First</th>
+    <th>Last</th>
     <th>User Name</th>
     <th>Email</th>
     <th>Phone</th>
@@ -37,125 +36,100 @@
   </tr>
 </table>
 
-
-
+<!-- MODAL -->
 <ng-container *ngIf="isModalOpen">
-  <div class="modal fade show d-block" tabindex="-1" role="dialog">
+  <div class="modal fade show d-block">
     <div class="modal-dialog modal-lg">
       <div class="modal-content">
-        <button type="button" (click)="closeModal()" class="btn-close" data-bs-dismiss="modal"
-          aria-label="Close"></button>
+
         <div class="modal-header">
           <h5 class="modal-title">User Information</h5>
-         
+          <button class="btn-close" (click)="closeModal()"></button>
         </div>
 
         <div class="modal-body">
-          <form #userForm="ngForm" class="row g-3" (ngSubmit)="onsave()">
-      
-    <!-- First Name -->
-    <div class="col-md-4">
-      <label class="form-label">First name</label>
+          <form [formGroup]="userForm" (ngSubmit)="onSubmit()" class="row g-3">
 
-      <input type="text" name="firstName" class="form-control" [(ngModel)]="userObj.firstName" #firstName="ngModel"
-        required />
+            <div class="col-md-4">
+              <label>First Name</label>
+              <input class="form-control" formControlName="firstName">
+              <div class="text-danger" *ngIf="userForm.get('firstName')?.touched && userForm.get('firstName')?.invalid">
+                First Name Required
+              </div>
+            </div>
 
-      <div class="text-danger" *ngIf="firstName.invalid && (firstName.touched || userForm.submitted)">
-        This field is required
-      </div>
-    </div>
+            <div class="col-md-4">
+              <label>Last Name</label>
+              <input class="form-control" formControlName="lastName">
+              <div class="text-danger" *ngIf="userForm.get('lastName')?.touched && userForm.get('lastName')?.invalid">
+                Last Name Required
+              </div>
+            </div>
 
-    <!-- Last Name -->
-    <div class="col-md-4">
-      <label class="form-label">Last name</label>
+            <div class="col-md-4">
+              <label>User Name</label>
+              <input class="form-control" formControlName="userName">
+              <div class="text-danger" *ngIf="userForm.get('userName')?.touched && userForm.get('userName')?.invalid">
+                User Name Required
+              </div>
+            </div>
 
-      <input type="text" name="lastName" class="form-control" [(ngModel)]="userObj.lastName" #lastName="ngModel"
-        required />
+            <div class="col-md-4">
+              <label>Email</label>
+              <input class="form-control" formControlName="email">
+              <div class="text-danger" *ngIf="userForm.get('email')?.touched && userForm.get('email')?.invalid">
+                 Email  is Required
+              </div>
+            </div>
 
-      <div class="text-danger" *ngIf="lastName.invalid && (lastName.touched || userForm.submitted)">
-        This field is required
-      </div>
-    </div>
+            <div class="col-md-4">
+              <label>Phone</label>
+              <input class="form-control" formControlName="phone">
+              <div class="text-danger" *ngIf="userForm.get('phone')?.touched && userForm.get('phone')?.invalid">
+                 Phone is Required
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+              <label>State</label>
+              <select class="form-select" formControlName="state">
+                <option value="">Select</option>
+                <option value="MH">Maharashtra</option>
+                <option value="TN">Tamil Nadu</option>
+                <option value="KA">Karnataka</option>
+              </select>
+              <div class="text-danger" *ngIf="userForm.get('state')?.touched && userForm.get('state')?.invalid">
+                State is Required  
+              </div>
+            </div>
+            
+            <div class="col-md-4">
+              <label>City</label>
+              <input class="form-control" formControlName="city">
+              <div class="text-danger" *ngIf="userForm.get('city')?.touched && userForm.get('city')?.invalid">
+                City is Required 
+              </div>
+            </div>
 
-    <!-- Username -->
-    <div class="col-md-4">
-      <label class="form-label">Username</label>
 
-      <input type="text" name="userName" class="form-control" [(ngModel)]="userObj.userName" required #userName="ngModel" />
+            <div class="col-md-4">
+              <label>Zip</label>
+              <input class="form-control" formControlName="zip">
+              <div class="text-danger" *ngIf="userForm.get('zip')?.touched && userForm.get('zip')?.invalid">
+                Zip is Required 
+              </div>
+            </div>
 
-      <div class="text-danger" *ngIf="userName.invalid && (userName.touched || userForm.submitted)">
-        Username is required
-      </div>
-    </div>
+            <div class="col-12">
+              <button class="btn btn-primary" type="submit">
+                Submit
+              </button>
+            </div>
 
-     <!-- email -->
-    <div class="col-md-4">
-      <label class="form-label">Email</label>
-
-      <input type="email" name="email" class="form-control" [(ngModel)]="userObj.email" #email="ngModel" required />
-      <div class="text-danger" *ngIf="email.invalid && (email.touched || userForm.submitted)">
-        Please enter valid email    
-      </div>
-    </div>
-
-    <!-- phone -->
-    <div class="col-md-4">
-      <label class="form-label">Phone</label>
-
-      <input type="text" name="phone" class="form-control" [(ngModel)]="userObj.phone" #phone="ngModel" required />
-      <div class="text-danger" *ngIf="phone.invalid && (phone.touched || userForm.submitted)">
-        Please enter valid phone number 
-      </div>
-    </div>
-
-    <!-- City -->
-    <div class="col-md-6">
-      <label class="form-label">City</label>
-
-      <input type="text" name="city" class="form-control" [(ngModel)]="userObj.city" />
-    </div>
-
-    <!-- State -->
-    <div class="col-md-3">
-      <label class="form-label">State</label>
-
-      <select class="form-select" name="state" [(ngModel)]="userObj.state" required #state="ngModel">
-        <option value="">Select</option>
-        <option value="MH">Maharashtra</option>
-        <option value="TN">Tamil Nadu</option>
-        <option value="KA">Karnataka</option>
-      </select>
-
-      <div class="text-danger" *ngIf="state.invalid && (state.touched || userForm.submitted)">
-        Please select state
-      </div>
-    </div>
-
-    <!-- Zip -->
-    <div class="col-md-3">
-      <label class="form-label">Zip</label>
-
-      <input type="text" name="zip" class="form-control" [(ngModel)]="userObj.zip" required #zip="ngModel" />
-
-      <div class="text-danger" *ngIf="zip.invalid && (zip.touched || userForm.submitted)">
-        Zip is required
-      </div>
-    </div>
-
-    <!-- Submit -->
-    <div class="col-12">
-      <button class="btn btn-primary" type="submit">
-        Submit form
-      </button>
-    </div>
-
-    
-  </form>
-</div>
+          </form>
         </div>
+
       </div>
-        </div>
-        
+    </div>
+  </div>
 </ng-container>
-
-
