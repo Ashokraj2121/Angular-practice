@@ -35,18 +35,19 @@ export class UserInfo implements OnInit {
     this.isModalOpen = true;
 
     this.userForm = this.fb.group({
-      firstName: [user?.firstName ?? '', Validators.required],
-      lastName: [user?.lastName ?? '', Validators.required],
-      userName: [user?.userName ?? '', Validators.required],
+      firstName: [user?.firstName ?? '', [Validators.required, Validators.pattern(/^[a-zA-Z\s]+$/)]],
+      lastName: [user?.lastName ?? '', [Validators.required, Validators.pattern(/^[a-zA-Z\s]+$/)]],
+      userName: [user?.userName ?? '', [Validators.required, Validators.pattern(/^[a-zA-Z\s]+$/)]],
       email: [user?.email ?? '', [Validators.required, Validators.email]],
-      phone: [user?.phone ?? '', Validators.required],
-      city: [user?.city ?? '', Validators.required],
-      state: [user?.state ?? '', Validators.required],
-      zip: [user?.zip ?? '', Validators.required],
+      phone: [user?.phone ?? '',  [Validators.required, Validators.pattern(/^\d{10}$/)] ],
+      city: [user?.city ?? '', [Validators.required, Validators.pattern(/^[a-zA-Z\s]+$/)]],
+      state: [user?.state ?? '', [Validators.required, Validators.pattern(/^[a-zA-Z\s]+$/)]],
+      zip: [user?.zip ?? '', [Validators.required, Validators.pattern(/^\d{5}$/)]],
     });
   }
 
   onSubmit(): void {
+
     if (this.userForm.invalid) {
       this.userForm.markAllAsTouched();
       return;
@@ -62,13 +63,14 @@ export class UserInfo implements OnInit {
     this.save();
     this.closeModal();
 
-    // this.router.navigate(['/infor']);
   }
 
 
   save() {
     localStorage.setItem("users", JSON.stringify(this.users));
- }
+  }
+  
+
   onEdit(user: User, index: number): void {
     this.router.navigate(['/infor', index]);
   }
@@ -83,4 +85,5 @@ export class UserInfo implements OnInit {
     this.isModalOpen = false;
     this.userForm.reset();
   }
+
 }
